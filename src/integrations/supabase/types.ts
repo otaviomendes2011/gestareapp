@@ -14,7 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      favorites: {
+        Row: {
+          created_at: string | null
+          id: string
+          recipe_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          recipe_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          recipe_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          birth_type: string | null
+          breastfeeding: boolean | null
+          created_at: string | null
+          gestation_week: number | null
+          has_completed_quiz: boolean | null
+          id: string
+          journey: string | null
+          objectives: string[] | null
+          postpartum_goals: string[] | null
+          postpartum_weeks: number | null
+          preferences: string[] | null
+          restrictions: string[] | null
+          updated_at: string | null
+        }
+        Insert: {
+          birth_type?: string | null
+          breastfeeding?: boolean | null
+          created_at?: string | null
+          gestation_week?: number | null
+          has_completed_quiz?: boolean | null
+          id: string
+          journey?: string | null
+          objectives?: string[] | null
+          postpartum_goals?: string[] | null
+          postpartum_weeks?: number | null
+          preferences?: string[] | null
+          restrictions?: string[] | null
+          updated_at?: string | null
+        }
+        Update: {
+          birth_type?: string | null
+          breastfeeding?: boolean | null
+          created_at?: string | null
+          gestation_week?: number | null
+          has_completed_quiz?: boolean | null
+          id?: string
+          journey?: string | null
+          objectives?: string[] | null
+          postpartum_goals?: string[] | null
+          postpartum_weeks?: number | null
+          preferences?: string[] | null
+          restrictions?: string[] | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      shopping_items: {
+        Row: {
+          category: string | null
+          checked: boolean | null
+          created_at: string | null
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          category?: string | null
+          checked?: boolean | null
+          created_at?: string | null
+          id?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          category?: string | null
+          checked?: boolean | null
+          created_at?: string | null
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

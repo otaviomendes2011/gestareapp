@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { PageLayout } from '@/components/layout/PageLayout';
 import { useApp } from '@/context/AppContext';
+import { useAuth } from '@/hooks/useAuth';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { 
@@ -11,16 +12,27 @@ import {
   ChevronRight,
   Baby,
   Heart,
-  RefreshCw
+  RefreshCw,
+  LogIn,
+  LogOut,
+  Cloud
 } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function Profile() {
   const navigate = useNavigate();
   const { profile, setProfile, setHasCompletedQuiz } = useApp();
+  const { user, signOut } = useAuth();
 
   const handleResetJourney = () => {
     setProfile({ journey: null });
     setHasCompletedQuiz(false);
+    navigate('/');
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    toast.success('Você saiu da sua conta');
     navigate('/');
   };
 
@@ -58,8 +70,25 @@ export default function Profile() {
               </div>
               <h1 className="text-xl font-bold text-foreground mt-3">Meu Perfil</h1>
               
+              {user ? (
+                <div className="flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-secondary/10">
+                  <Cloud className="w-4 h-4 text-secondary" />
+                  <span className="text-sm text-secondary">Sincronizado na nuvem</span>
+                </div>
+              ) : (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="mt-3"
+                  onClick={() => navigate('/auth')}
+                >
+                  <LogIn className="w-4 h-4 mr-2" />
+                  Entrar para sincronizar
+                </Button>
+              )}
+              
               {profile.journey && (
-                <div className="flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-muted">
+                <div className="flex items-center gap-2 mt-3 px-4 py-2 rounded-full bg-muted">
                   {profile.journey === 'pregnant' ? (
                     <>
                       <Baby className="w-4 h-4 text-primary" />
@@ -117,6 +146,25 @@ export default function Profile() {
               </CardContent>
             </Card>
           ))}
+
+          {/* Sign Out */}
+          {user && (
+            <Card 
+              className="cursor-pointer hover:bg-muted/50 transition-colors"
+              onClick={handleSignOut}
+            >
+              <CardContent className="p-4 flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
+                  <LogOut className="w-5 h-5 text-destructive" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-medium text-foreground">Sair</p>
+                  <p className="text-sm text-muted-foreground">Desconectar da conta</p>
+                </div>
+                <ChevronRight className="w-5 h-5 text-muted-foreground" />
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         {/* External Link */}
